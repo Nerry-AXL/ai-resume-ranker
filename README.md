@@ -1,57 +1,62 @@
-# AI Resume Ranker
+# 🤖 AI Resume Ranker
 
-An intelligent Python application that ranks resumes based on their semantic similarity to a job description using advanced NLP techniques.
+An intelligent **Streamlit** web application that ranks candidate resumes against a job description using semantic embeddings (**HuggingFace Sentence Transformers**) and cosine similarity, paired with keyword-gap analysis and interactive **Plotly** analytics.
 
-## Features
+[![Deploy on Streamlit Community Cloud](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=Nerry-AXL/ai-resume-ranker&branch=main&mainModule=app.py)
 
-- **Multi-format Support**: Upload resumes in PDF or DOCX format
-- **Semantic Analysis**: Uses Sentence Transformers for advanced text understanding
-- **Smart Ranking**: Ranks resumes by relevance to job description
-- **User-friendly UI**: Clean Streamlit interface with drag-and-drop functionality
-- **Export Results**: Download rankings as CSV files
-- **Keyword Extraction**: Automatically extracts relevant keywords from resumes
-- **Real-time Processing**: Instant results with progress indicators
+---
 
-## Use Cases
+## ✨ Key Features
 
-- **HR Recruiters**: Quickly identify the best candidates for open positions
-- **Job Seekers**: Test resume fit before applying to specific roles
-- **Career Platforms**: Provide resume optimization feedback
-- **Recruitment Agencies**: Streamline candidate screening processes
+- **Multi-Format Parsing** — Upload resumes and job descriptions in **PDF** (`PyMuPDF`), **DOCX** (`python-docx`, including tables), or **TXT**, or paste job descriptions directly.
+- **Semantic Ranking** — Switch between Sentence Transformer models in the sidebar:
+  - `all-MiniLM-L6-v2` *(384-dim, fast & lightweight — default)*
+  - `all-mpnet-base-v2` *(768-dim, higher semantic accuracy)*
+  - `multi-qa-MiniLM-L6-cos-v1` *(optimized for query-to-document matching)*
+- **1-Click Sample Demo** — Load bundled sample job descriptions and resumes from `examples/` directly in the UI.
+- **Interactive Results & Filtering** — Filter ranked candidates by minimum similarity score, confidence tier, or keyword search, with progress-bar match scores.
+- **Candidate Inspector** — Inspect any candidate's **matched vs. missing job description keywords**, top extracted terms, detected resume sections, contact info, and extracted text preview.
+- **Visual Analytics** — Explore horizontal ranking charts, confidence-tier breakdowns, top keyword frequencies, and a **candidate-to-candidate similarity heatmap**.
+- **Exportable Reports** — Download ranked results as **CSV** or a formatted **Markdown report** (`.md`).
+- **Cached Model Loading** — Uses `@st.cache_resource` so models load once and stay in memory across reruns.
 
-## Technical Stack
+---
 
-- **Backend**: Python 3.10+
-- **Frontend**: Streamlit
-- **NLP**: HuggingFace Sentence Transformers
-- **File Processing**: PyMuPDF, python-docx
-- **Data Management**: Pandas, NumPy
-- **Visualization**: Plotly
+## 🛠️ Tech Stack
 
-## Installation
+| Layer | Technology |
+|---|---|
+| **Frontend & App Server** | Streamlit (`>=1.48.0`) |
+| **NLP & Embeddings** | HuggingFace `sentence-transformers`, PyTorch |
+| **Document Parsing** | `PyMuPDF` (`fitz`), `python-docx` |
+| **Similarity & Data** | `scikit-learn` (cosine similarity), `pandas`, `numpy` |
+| **Visualization** | `plotly` |
+
+---
+
+## 🚀 Quick Start (Local)
 
 ### Prerequisites
+- **Python 3.10+** (tested on Python 3.12)
+- `pip`
 
-- Python 3.10 or higher
-- pip package manager
-
-### Setup
+### Installation & Run
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd AI-Resume-Ranker
+   git clone https://github.com/Nerry-AXL/ai-resume-ranker.git
+   cd ai-resume-ranker
    ```
 
-2. **Create a virtual environment (recommended)**
+2. **Create and activate a virtual environment**
    ```bash
-   python -m venv venv
-   
-   # On Windows
-   venv\Scripts\activate
-   
-   # On macOS/Linux
-   source venv/bin/activate
+   python -m venv .venv
+
+   # Windows (PowerShell)
+   .venv\Scripts\Activate.ps1
+
+   # macOS / Linux
+   source .venv/bin/activate
    ```
 
 3. **Install dependencies**
@@ -59,93 +64,111 @@ An intelligent Python application that ranks resumes based on their semantic sim
    pip install -r requirements.txt
    ```
 
-4. **Run the application**
+4. **Verify the setup (optional)**
+   ```bash
+   python test_setup.py
+   ```
+
+5. **Run the application**
    ```bash
    streamlit run app.py
    ```
+   Open **http://localhost:8501** in your browser.
 
-5. **Open your browser**
-   Navigate to `http://localhost:8501`
+---
 
-## Usage
+## 📖 How to Use
 
-1. **Upload Job Description**
-   - Paste the job description text or upload a PDF file
-   - The system will automatically extract and process the text
+1. **Upload & Analyze Tab**
+   - Click **✨ Load Sample Data** to try the bundled examples, or paste/upload your own **Job Description** (`TXT`, `PDF`, `DOCX`).
+   - Upload one or more **Candidate Resumes** (`PDF`, `DOCX`, `TXT`).
+   - Optionally choose an embedding model, max upload size (`1–20 MB`), and batch size (`8–64`) in the sidebar.
+   - Click **🔍 Analyze & Rank Resumes**.
+2. **Results Tab**
+   - Review summary metrics, filter candidates by score/confidence/keywords, and inspect individual **Matched vs. Missing JD Keywords** in the **Candidate Inspector**.
+   - Export rankings as **CSV** or **Markdown Report**.
+3. **Analytics Tab**
+   - View the ranked score bar chart, match quality breakdown, pairwise resume similarity matrix, and top extracted keywords.
 
-2. **Upload Resumes**
-   - Drag and drop multiple resume files (PDF/DOCX)
-   - Or use the file browser to select files
-   - Supported formats: PDF, DOCX
+---
 
-3. **Process and Rank**
-   - Click "Analyze Resumes" to start the ranking process
-   - View real-time progress and results
+## ☁️ Deployment
 
-4. **Review Results**
-   - See ranked resumes with similarity scores
-   - View extracted keywords and tags
-   - Download results as CSV
+### Option 1: Streamlit Community Cloud (1-Click)
+Click the deploy badge above or open:
+`https://share.streamlit.io/deploy?repository=Nerry-AXL/ai-resume-ranker&branch=main&mainModule=app.py`
 
-## Project Structure
+Settings:
+- **Repository:** `Nerry-AXL/ai-resume-ranker`
+- **Branch:** `main`
+- **Main file path:** `app.py`
+- **Python version:** `3.12` (recommended in *Advanced settings*)
 
+### Option 2: Docker / Docker Compose
+```bash
+# Build and start on port 8501
+docker compose up --build -d
+
+# Or using the helper script (Linux/macOS)
+chmod +x deploy.sh
+./deploy.sh deploy
 ```
-AI-Resume-Ranker/
-├── app.py                 # Main Streamlit application
+For production behind Nginx (ports `80`/`443`), enable the `production` profile:
+```bash
+docker compose --profile production up --build -d
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+ai-resume-ranker/
+├── app.py                        # Main Streamlit UI (Upload & Analyze, Results, Analytics)
+├── .streamlit/
+│   └── config.toml               # Theme and server settings (headless, fileWatcherType)
 ├── src/
 │   ├── __init__.py
-│   ├── document_processor.py    # File parsing and text extraction
-│   ├── embedding_model.py       # Sentence transformer implementation
-│   ├── similarity_analyzer.py   # Core ranking logic
-│   └── utils.py                 # Utility functions
+│   ├── document_processor.py     # PDF, DOCX, TXT extraction, cleaning, metadata & keywords
+│   ├── embedding_model.py        # Sentence Transformer wrapper & batch encoding
+│   ├── similarity_analyzer.py    # Cosine similarity ranking, confidence tiers & comparison
+│   └── utils.py                  # Validation, temp file management, formatting & logging
+├── examples/
+│   ├── sample_job_description.txt
+│   ├── sample_resume_1.txt
+│   └── sample_resume_2.txt
 ├── assets/
-│   ├── css/
-│   │   └── style.css           # Custom styling
-│   └── images/
-│       └── logo.png            # Application logo
+│   └── css/style.css             # Optional custom CSS reference
 ├── data/
-│   └── .gitkeep               # Placeholder for data files
-├── requirements.txt           # Python dependencies
-├── README.md                 # Project documentation
-└── .gitignore               # Git ignore file
+│   └── .gitkeep
+├── requirements.txt              # Python dependencies
+├── test_setup.py                 # Environment & module verification script
+├── Dockerfile                    # Multi-stage container build
+├── docker-compose.yml            # App + optional Nginx reverse proxy
+├── nginx.conf                    # Nginx configuration
+├── deploy.sh                     # Deployment helper script
+├── QUICKSTART.md                 # Step-by-step setup guide
+└── README.md
 ```
 
-## Configuration
+---
 
-The application uses the following default settings:
+## ⚙️ Configuration & Notes
 
-- **Model**: `all-MiniLM-L6-v2` (fast and accurate)
-- **Similarity Metric**: Cosine similarity
-- **Max File Size**: 10MB per file
-- **Supported Formats**: PDF, DOCX
+- **Default Settings** (configurable in the sidebar & `.streamlit/config.toml`):
+  - **Model:** `all-MiniLM-L6-v2`
+  - **Similarity Metric:** Cosine similarity (`0%–100%`)
+  - **Confidence Tiers:** Excellent (`≥80%`), Good (`60–79%`), Moderate (`40–59%`), Weak (`20–39%`), Poor (`<20%`)
+  - **Default Max File Size:** `10 MB` (adjustable `1–20 MB`)
+- **HuggingFace Downloads:** `app.py` sets `HF_HUB_DISABLE_XET=1` by default to prevent stalled downloads on networks where HuggingFace Xet transfer hangs.
+- **Hardware:** Automatically uses CUDA (`torch.cuda.is_available()`) when a GPU is available, otherwise runs on CPU.
 
-## Performance
+---
 
-- **Processing Speed**: ~2-3 seconds per resume
-- **Accuracy**: High semantic understanding using state-of-the-art transformers
-- **Scalability**: Handles multiple resumes efficiently
-
-## Contributing
+## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m "Add your feature"`)
+4. Push to your branch (`git push origin feature/your-feature`)
 5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For support and questions:
-- Create an issue in the GitHub repository
-- Check the documentation in the code comments
-- Review the example usage in the README
-
-## Acknowledgments
-
-- HuggingFace for the Sentence Transformers library
-- Streamlit for the web framework
-- The open-source community for various supporting libraries 
