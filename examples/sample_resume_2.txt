@@ -1,0 +1,64 @@
+JANE SMITH
+Data Scientist & Python Developer
+jane.smith@email.com | (555) 987-6543 | linkedin.com/in/janesmith
+
+PROFESSIONAL SUMMARY
+Data scientist and Python developer with expertise in machine learning, data analysis, and statistical modeling. Experienced in building predictive models and data-driven applications. Strong background in both research and production environments.
+
+TECHNICAL SKILLS
+Programming Languages: Python, R, SQL, JavaScript
+Machine Learning: TensorFlow, PyTorch, scikit-learn, pandas, numpy
+Data Visualization: Matplotlib, Seaborn, Plotly, Tableau
+Big Data: Apache Spark, Hadoop, Kafka
+Databases: PostgreSQL, MongoDB, Redis, Elasticsearch
+Cloud Platforms: AWS (SageMaker, EMR), Google Cloud Platform
+Tools: Jupyter, Git, Docker, Kubernetes, Airflow
+
+PROFESSIONAL EXPERIENCE
+
+Senior Data Scientist | DataTech Solutions | 2020 - Present
+- Developed machine learning models for customer churn prediction
+- Built real-time data processing pipelines using Apache Kafka
+- Implemented A/B testing frameworks for product optimization
+- Created interactive dashboards using Streamlit and Plotly
+- Mentored junior data scientists and conducted technical workshops
+
+Machine Learning Engineer | AI Startup | 2018 - 2020
+- Built recommendation systems using collaborative filtering
+- Deployed ML models using Docker and Kubernetes
+- Optimized model performance and reduced inference time by 60%
+- Collaborated with engineering team to integrate ML solutions
+- Implemented automated model retraining pipelines
+
+Data Analyst | Analytics Corp | 2016 - 2018
+- Performed exploratory data analysis on large datasets
+- Created automated reporting systems using Python and SQL
+- Built predictive models for sales forecasting
+- Developed data visualization dashboards
+- Collaborated with business stakeholders to define requirements
+
+EDUCATION
+Master of Science in Data Science
+University of Analytics | 2014 - 2016
+GPA: 3.9/4.0
+
+Bachelor of Science in Mathematics
+State University | 2010 - 2014
+GPA: 3.7/4.0
+
+CERTIFICATIONS
+- AWS Machine Learning Specialty
+- Google Cloud Professional Data Engineer
+- TensorFlow Developer Certificate
+
+PROJECTS
+Customer Segmentation: Built clustering models to segment customers using K-means and DBSCAN
+Sentiment Analysis: Developed NLP models for social media sentiment analysis
+Recommendation Engine: Created content-based recommendation system for e-commerce
+
+PUBLICATIONS
+"Machine Learning Approaches for Customer Lifetime Value Prediction" - Data Science Conference 2021
+"Optimizing Recommendation Systems for E-commerce" - ML Journal 2020
+
+LANGUAGES
+English (Native), French (Fluent), German (Intermediate) 

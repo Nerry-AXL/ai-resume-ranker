@@ -1,0 +1,45 @@
+Software Engineer - Python Developer
+
+Job Description:
+
+We are seeking a talented Software Engineer with expertise in Python development to join our dynamic team. The ideal candidate will have strong programming skills and experience with modern software development practices.
+
+Responsibilities:
+- Develop and maintain Python applications and services
+- Collaborate with cross-functional teams to design and implement new features
+- Write clean, maintainable, and well-documented code
+- Participate in code reviews and contribute to team best practices
+- Debug and resolve software defects and performance issues
+- Work with databases and APIs to integrate various systems
+- Contribute to technical architecture decisions
+
+Requirements:
+- Bachelor's degree in Computer Science, Engineering, or related field
+- 3+ years of experience in Python development
+- Strong knowledge of Python frameworks (Django, Flask, FastAPI)
+- Experience with database systems (PostgreSQL, MySQL, MongoDB)
+- Familiarity with version control systems (Git)
+- Knowledge of RESTful APIs and microservices architecture
+- Experience with cloud platforms (AWS, Azure, GCP)
+- Understanding of software testing principles and practices
+- Strong problem-solving and analytical skills
+- Excellent communication and teamwork abilities
+
+Preferred Skills:
+- Experience with machine learning libraries (TensorFlow, PyTorch, scikit-learn)
+- Knowledge of containerization technologies (Docker, Kubernetes)
+- Familiarity with CI/CD pipelines
+- Experience with data processing and analysis
+- Understanding of DevOps practices
+
+Benefits:
+- Competitive salary and benefits package
+- Flexible work arrangements
+- Professional development opportunities
+- Collaborative and innovative work environment
+- Health, dental, and vision insurance
+- 401(k) matching program
+
+Location: Remote/Hybrid (US-based)
+Type: Full-time
+Experience Level: Mid-level to Senior 

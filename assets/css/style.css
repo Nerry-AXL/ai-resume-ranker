@@ -1,0 +1,225 @@
+/* Custom CSS for AI Resume Ranker */
+
+/* Global styles */
+.stApp {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* Header styling */
+.main-header {
+    background: linear-gradient(45deg, #1f77b4, #ff7f0e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card styling */
+.metric-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* File upload area */
+.file-upload-area {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px dashed #1f77b4;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.file-upload-area:hover {
+    border-color: #ff7f0e;
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.02);
+}
+
+/* Button styling */
+.stButton > button {
+    background: linear-gradient(45deg, #1f77b4, #ff7f0e);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(31, 119, 180, 0.3);
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(31, 119, 180, 0.4);
+    background: linear-gradient(45deg, #ff7f0e, #1f77b4);
+}
+
+/* Sidebar styling */
+.sidebar .sidebar-content {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tab styling */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px 10px 0 0;
+    border: none;
+    padding: 1rem 2rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(45deg, #1f77b4, #ff7f0e);
+    color: white;
+    box-shadow: 0 4px 15px rgba(31, 119, 180, 0.3);
+}
+
+/* Dataframe styling */
+.dataframe {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Progress bar styling */
+.stProgress > div > div > div > div {
+    background: linear-gradient(45deg, #1f77b4, #ff7f0e);
+}
+
+/* Success message styling */
+.success-message {
+    background: linear-gradient(45deg, #d4edda, #c3e6cb);
+    border: 1px solid #c3e6cb;
+    border-radius: 10px;
+    padding: 1rem;
+    color: #155724;
+    box-shadow: 0 4px 15px rgba(212, 237, 218, 0.3);
+}
+
+/* Error message styling */
+.error-message {
+    background: linear-gradient(45deg, #f8d7da, #f5c6cb);
+    border: 1px solid #f5c6cb;
+    border-radius: 10px;
+    padding: 1rem;
+    color: #721c24;
+    box-shadow: 0 4px 15px rgba(248, 215, 218, 0.3);
+}
+
+/* Info message styling */
+.info-message {
+    background: linear-gradient(45deg, #d1ecf1, #bee5eb);
+    border: 1px solid #bee5eb;
+    border-radius: 10px;
+    padding: 1rem;
+    color: #0c5460;
+    box-shadow: 0 4px 15px rgba(209, 236, 241, 0.3);
+}
+
+/* Loading spinner styling */
+.stSpinner > div {
+    border-color: #1f77b4;
+    border-top-color: #ff7f0e;
+}
+
+/* Chart styling */
+.plotly-graph-div {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-header {
+        font-size: 2rem;
+    }
+    
+    .sub-header {
+        font-size: 1.2rem;
+    }
+    
+    .stButton > button {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animation for results */
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.results-container {
+    animation: slideInFromRight 0.5s ease-out;
+}
+
+/* Hover effects for interactive elements */
+.stSelectbox > div:hover {
+    border-color: #1f77b4;
+}
+
+.stTextInput > div > div > input:hover {
+    border-color: #1f77b4;
+}
+
+.stTextArea > div > div > textarea:hover {
+    border-color: #1f77b4;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #1f77b4, #ff7f0e);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #ff7f0e, #1f77b4);
+} 
